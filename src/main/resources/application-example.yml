@@ -1,0 +1,58 @@
+spring:
+  application:
+    name: Job-Connect-Platform
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/jobconnect_db
+    username: root
+    password: db_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    database-platform: org.hibernate.dialect.MySQLDialect
+    generate-ddl: true
+    hibernate:
+      ddl-auto: update
+
+
+  redis:
+    host: redis_host
+    port: redis_port
+    password: redis_password
+
+
+  mail:
+    host: smtp.gmail.com
+    port: 587
+    username: mail_id
+    password: mail_password
+    properties:
+      mail:
+        smtp:
+          auth: true
+          starttls:
+            enable: true
+            required: true
+
+  security:
+    oauth2:
+      client:
+        registration:
+          google:
+            client-id: oauth_client_id
+            client-secret: oauth_client_secret
+            scope:
+              - email
+              - profile
+
+
+logging:
+  level:
+    root: INFO
+
+springdoc:
+  swagger-ui:
+    path: /docs
+
+server:
+  port: 8080
